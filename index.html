@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My journal</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#8a4f7d">
+<style>
+:root{--c:#8a4f7d;--bg:#eef3f1;--card:#fff;--ink:#1d2b2c;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#142021;--card:#1e2e30;--ink:#e8f0ee}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:30rem;margin:auto;padding:1rem}h1,h2{font-family:Georgia,serif;font-weight:400}
+label{display:block;margin:.7rem 0}input,select,textarea{display:block;width:100%;font:inherit;padding:.6rem;border:1px solid #8886;border-radius:8px;background:var(--card);color:var(--ink)}
+button{font:inherit;padding:.7rem 1rem;border:0;border-radius:99px;background:var(--c);color:#fff;margin:.3rem .3rem .3rem 0}
+article{background:var(--card);border-left:5px solid var(--c);padding:.7rem 1rem;margin:.6rem 0;white-space:pre-line;overflow-wrap:anywhere}
+article button{background:none;color:inherit;text-decoration:underline;padding:0}svg{width:100%;background:var(--card)}
+body{background:linear-gradient(170deg,#fde8ee,#efe9fb 45%,#e6f4ef) fixed}
+@media(prefers-color-scheme:dark){body{background:linear-gradient(170deg,#2b1d29,#1c2030 45%,#14241f) fixed}}
+h1{font-size:2.3rem;margin:.5rem 0 0;text-align:center}h2{margin-top:2rem}
+#cheer{text-align:center;font:italic 1.2rem/1.5 Georgia,serif;background:var(--card);border-radius:24px;padding:1.2rem;box-shadow:0 8px 24px #7b4a8a22}
+#f{background:var(--card);border-radius:24px;padding:.6rem 1.1rem 1rem;box-shadow:0 8px 24px #7b4a8a22}
+input,select,textarea{border-radius:14px}#f>button{width:100%}article{border-radius:18px}svg{border-radius:18px}
+body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27140%27%20height%3D%27140%27%20opacity%3D%27.3%27%3E%3Cg%20font-size%3D%2722%27%20fill%3D%27%23d9629a%27%3E%3Ctext%20x%3D%2712%27%20y%3D%2734%27%3E%E2%99%A5%3C/text%3E%3Ctext%20x%3D%2782%27%20y%3D%27112%27%20font-size%3D%2714%27%3E%E2%99%A5%3C/text%3E%3C/g%3E%3Cg%20fill%3D%27%239a7bd0%27%20font-size%3D%2724%27%3E%3Ctext%20x%3D%2778%27%20y%3D%2748%27%3E%E2%9C%BF%3C/text%3E%3C/g%3E%3Cg%20fill%3D%27%234fae91%27%20font-size%3D%2718%27%3E%3Ctext%20x%3D%2724%27%20y%3D%27106%27%3E%E2%9C%A6%3C/text%3E%3C/g%3E%3C/svg%3E"),linear-gradient(170deg,#fde8ee,#efe9fb 45%,#e6f4ef) fixed}
+@media(prefers-color-scheme:dark){body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27140%27%20height%3D%27140%27%20opacity%3D%27.3%27%3E%3Cg%20font-size%3D%2722%27%20fill%3D%27%23d9629a%27%3E%3Ctext%20x%3D%2712%27%20y%3D%2734%27%3E%E2%99%A5%3C/text%3E%3Ctext%20x%3D%2782%27%20y%3D%27112%27%20font-size%3D%2714%27%3E%E2%99%A5%3C/text%3E%3C/g%3E%3Cg%20fill%3D%27%239a7bd0%27%20font-size%3D%2724%27%3E%3Ctext%20x%3D%2778%27%20y%3D%2748%27%3E%E2%9C%BF%3C/text%3E%3C/g%3E%3Cg%20fill%3D%27%234fae91%27%20font-size%3D%2718%27%3E%3Ctext%20x%3D%2724%27%20y%3D%27106%27%3E%E2%9C%A6%3C/text%3E%3C/g%3E%3C/svg%3E"),linear-gradient(170deg,#2b1d29,#1c2030 45%,#14241f) fixed}}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1 id="hello"></h1><p id="msg" style="text-align:center"></p><p id="cheer"></p><article><span id="due"></span> <label><input type="checkbox" id="weekly" style="display:inline;width:auto"> Remind me every 7 days</label><button id="cal" hidden>Add to my calendar</button></article>
+<form id="f">
+<label>Date and time<input type="datetime-local" name="when" required></label>
+<label>Medicine<input name="med"></label>
+<label>Dose taken (leave blank if none)<input name="dose"></label>
+<label>Injection site<select name="site"><option value="">None / pill</option><option>Left stomach</option><option>Right stomach</option><option>Left thigh</option><option>Right thigh</option><option>Left upper arm</option><option>Right upper arm</option></select></label>
+<div id="sides"></div><p><small>Severe stomach pain that will not go away (it may spread to your back), trouble breathing, swelling of the face or throat, or sudden loss of vision need urgent medical help: call 999. For other worries, ask your pharmacist, GP or NHS 111.</small></p>
+<label>Appetite<select name="app"><option value=""></option><option>Low</option><option>Usual</option><option>High</option></select></label>
+<fieldset style="border:0;padding:0;margin:1rem 0;min-width:0"><legend>Weight (optional)</legend>
+<label>Choose a unit<select name="unit" id="unit"><option value="kg">kg</option><option value="lb">lbs</option><option value="st">Stone and lbs</option></select></label>
+<div style="display:flex;gap:.7rem"><label style="flex:1;margin:0"><span id="wl">kg</span><input name="wt" type="number" inputmode="decimal" step="0.1" min="0"></label>
+<label id="pl" style="flex:1;margin:0" hidden>Pounds<input name="lbs" type="number" inputmode="decimal" step="0.1" min="0" max="13.9"></label></div></fieldset>
+<label>Waist (optional)<input name="waist" type="number" step="0.1" min="0"></label>
+<label>Chest (optional)<input name="chest" type="number" step="0.1" min="0"></label>
+<fieldset style="border:0;padding:0;margin:1rem 0"><legend>3 good things from today (big or small)</legend><input name="good1" aria-label="Good thing 1" placeholder="1." style="margin:.4rem 0"><input name="good2" aria-label="Good thing 2" placeholder="2." style="margin:.4rem 0"><input name="good3" aria-label="Good thing 3" placeholder="3." style="margin:.4rem 0"></fieldset>
+<label>Notes<textarea name="note"></textarea></label>
+<button>Save today’s entry</button> <span id="said" role="status"></span></form>
+<h2>Weight over time</h2><div id="chart"></div>
+<h2>Past entries</h2><div id="list"></div>
+<h2>Keep a copy</h2><p>Entries are stored only on this phone. Save a backup often and keep it somewhere safe. The backup file is not encrypted.</p>
+<button id="save">Save backup</button><label>Restore from a backup<input type="file" id="load" accept=".json"></label>
+</main><script>
+// PERSONALISE THESE THREE LINES
+const NAME="", MESSAGE="A little place to keep track, just for you.", COLOUR="#8a4f7d";
+const $=id=>document.getElementById(id),K="journal";
+document.documentElement.style.setProperty("--c",COLOUR);
+$("hello").textContent=NAME?NAME+"’s journal":"My journal";$("msg").textContent=MESSAGE;
+let data=[];try{data=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const store=()=>{try{localStorage.setItem(K,JSON.stringify(data));return true}catch(e){alert("Could not save on this phone.");return false}};
+const now=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$("f").when.value=d.toISOString().slice(0,16)};
+let weekly=false;try{weekly=localStorage.getItem("weekly")==="1"}catch(e){}
+function next(){const l=data.find(e=>e.dose&&new Date(e.when)<=new Date());if(!l)return null;const d=new Date(l.when);d.setDate(d.getDate()+7);return d}
+function due(){const d=next();$("weekly").checked=weekly;$("cal").hidden=!(weekly&&d);
+$("due").textContent=!weekly?"For weekly medicines.":!d?"Log a dose to start the reminder.":(d<new Date()?"7 days have passed. A dose was due on ":"Next dose due ")+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+(d<new Date()?". If you missed it, check the leaflet or ask a pharmacist before taking it.":".")}
+$("weekly").onchange=()=>{weekly=$("weekly").checked;try{localStorage.setItem("weekly",weekly?"1":"0")}catch(e){}due()};
+$("cal").onclick=()=>{const d=next(),f=x=>x.toISOString().replace(/[-:]|\.\d+/g,"");
+const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:journal","BEGIN:VEVENT","UID:journal-weekly","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DURATION:PT15M","RRULE:FREQ=WEEKLY","SUMMARY:Journal reminder","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Journal reminder","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="reminder.ics";a.click()};
+const kg=e=>e.unit==="st"?((+e.wt||0)*14+(+e.lbs||0))*0.45359237:e.unit==="lb"?e.wt*0.45359237:+e.wt;
+function show(k,u){if(u==="kg")return +k.toFixed(1)+" kg";const lb=+(k/0.45359237).toFixed(1);return u==="lb"?lb+" lbs":Math.floor(lb/14)+" st "+ +(lb%14).toFixed(1)+" lbs"}
+function units(){const u=$("unit").value;$("pl").hidden=u!=="st";if(u!=="st")$("f").lbs.value="";$("wl").textContent=u==="st"?"Stone":u==="lb"?"Pounds":"Kilograms"}
+try{$("unit").value=localStorage.getItem("unit")||"kg"}catch(e){}units();
+$("unit").onchange=()=>{try{localStorage.setItem("unit",$("unit").value)}catch(e){}units();draw()};
+function draw(){
+data.sort((a,b)=>b.when.localeCompare(a.when));due();
+$("list").replaceChildren(...data.map((e,i)=>{const a=document.createElement("article");
+a.textContent=[e.when.replace("T"," "),[e.med,e.dose,e.site].filter(Boolean).join(", "),e.side&&"Side effects: "+e.side,e.app&&"Appetite: "+e.app,(e.wt||e.lbs)&&"Weight: "+show(kg(e),e.unit||"kg"),e.waist&&"Waist: "+e.waist,e.chest&&"Chest: "+e.chest,(e.good1||e.good2||e.good3)&&"Good things: "+[e.good1,e.good2,e.good3].filter(Boolean).join("; "),e.note].filter(Boolean).join("\n")+"\n";
+const b=document.createElement("button");b.textContent="Delete";b.onclick=()=>{if(confirm("Delete this entry?")){data.splice(i,1);store();draw()}};a.append(b);return a}));
+if(!data.length)$("list").textContent="Nothing yet. Your first entry will appear here.";
+const w=data.filter(e=>e.wt||e.lbs).map(kg).reverse();
+if(w.length<2){$("chart").textContent="Add two weights to see a line.";return}
+const lo=Math.min(...w),r=Math.max(...w)-lo||1;
+$("chart").innerHTML=`<svg viewBox="0 0 300 100"><polyline fill="none" stroke="var(--c)" stroke-width="3" points="${w.map((v,i)=>(10+i*280/(w.length-1))+","+(90-(v-lo)/r*80))}"/></svg>Lowest ${show(lo,$("unit").value)}, highest ${show(Math.max(...w),$("unit").value)}`}
+$("f").onsubmit=ev=>{ev.preventDefault();const fd=new FormData($("f")),en=Object.fromEntries(fd);en.side=[...new Set(fd.getAll("side").filter(Boolean))].join(", ");data.push(en);if(store()){const m=$("f").med.value;const un=$("unit").value;$("f").reset();$("unit").value=un;units();$("f").med.value=m;now();$("said").textContent="Saved. Nice work looking after you.";cheer();}draw()};
+$("save").onclick=async()=>{const file=new File([JSON.stringify(data)],"journal-backup.json",{type:"application/json"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
+const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click()};
+$("load").onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());
+if(!Array.isArray(d)||!d.every(e=>e&&typeof e.when==="string"))throw 0;
+if(confirm("Replace what is on this phone with this backup?")){data=d;store();draw()}}catch(e){alert("That file is not a journal backup.")}ev.target.value=""};
+const CHEERS=["Showing up for yourself counts.","You are more than any number.","Be as kind to yourself as you are to others.","Hard days are allowed. You still matter.","One day at a time is plenty.","Listening to your body is a form of care.","You deserve support. It’s okay to ask for it."];
+let n=Math.floor(Math.random()*CHEERS.length);const cheer=()=>$("cheer").textContent=CHEERS[n++%CHEERS.length];cheer();
+const FX=["Nausea","Vomiting","Diarrhoea","Constipation","Stomach pain","Heartburn or indigestion","Burping","Bloating or wind","Tiredness","Headache","Dizziness","Injection site reaction","Hair thinning","Other (add to notes)"];
+for(let i=1;i<=5;i++){const l=document.createElement("label"),x=document.createElement("select");x.name="side";x.add(new Option("None",""));FX.forEach(v=>x.add(new Option(v)));l.append("Side effect "+i,x);l.hidden=i>1;x.onchange=()=>{if(x.value&&l.nextSibling)l.nextSibling.hidden=false};$("sides").append(l)}
+$("f").addEventListener("reset",()=>[...$("sides").children].forEach((l,i)=>l.hidden=i>0));
+now();draw();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+</script></body></html>
